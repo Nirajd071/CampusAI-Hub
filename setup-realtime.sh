@@ -51,13 +51,13 @@ setup_websocket() {
     echo ""
     
     # Install WebSocket dependencies
-    cd "🔧 backend-api"
+    cd "backend-api"
     npm install ws socket.io
     cd ..
     
     # Update docker-compose for WebSocket port
-    if ! grep -q "3009:3009" "./⚙️ Configuration Files/docker-compose.yml"; then
-        sed -i '/3007:3007/a\      - "3009:3009"' "./⚙️ Configuration Files/docker-compose.yml"
+    if ! grep -q "3009:3009" "./config/docker-compose.yml"; then
+        sed -i '/3007:3007/a\      - "3009:3009"' "./config/docker-compose.yml"
     fi
     
     echo -e "${GREEN}✅ WebSocket support added!${NC}"

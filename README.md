@@ -26,7 +26,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Live ERP &amp; LLM Keys:** By default, the university integration layer (`USE_MOCK_DATA=true`) serves built-in demo records for fees, schedules, library hours, admissions, and student grades until `UNIVERSITY_API_BASE` and `UNIVERSITY_API_KEY` are configured (see [UNIVERSITY-API-INTEGRATION.md](UNIVERSITY-API-INTEGRATION.md)). Before running in production or shared environments, replace the sample credentials in `⚙️ Configuration Files/docker-compose.yml` and your root `.env` file with your own NVIDIA OpenAI-compatible key, Google Gemini key, and Telegram bot token.
+> **Live ERP &amp; LLM Keys:** By default, the university integration layer (`USE_MOCK_DATA=true`) serves built-in demo records for fees, schedules, library hours, admissions, and student grades until `UNIVERSITY_API_BASE` and `UNIVERSITY_API_KEY` are configured (see [UNIVERSITY-API-INTEGRATION.md](UNIVERSITY-API-INTEGRATION.md)). Before running in production or shared environments, copy `config/.env.example` to `.env` in the repository root and set your own NVIDIA/OpenAI-compatible key, Google Gemini key, database passwords, and Telegram bot token.
 
 <a id="highlights"></a>
 ## Highlights
@@ -77,13 +77,10 @@ flowchart LR
 ```bash
 git clone https://github.com/Nirajd071/CampusAI-Hub.git
 cd CampusAI-Hub
-cp "⚙️ Configuration Files/.env.example" .env
+cp "config/.env.example" .env
 ```
 
 Set your tokens in `.env` (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `TELEGRAM_BOT_TOKEN`, and optional `UNIVERSITY_API_BASE` / `UNIVERSITY_API_KEY`).
-
-> [!NOTE]
-> `⚙️ Configuration Files/docker-compose.yml` mounts `./database/schema.sql` and `./database/sample_data.sql` relative to the Compose file directory, while the SQL files currently reside at `🗄️ database/` in the repository root. Ensure Docker can resolve those init scripts (or seed `appdb` from `🗄️ database/schema.sql` and `🗄️ database/sample_data.sql`) when initializing a fresh PostgreSQL volume.
 
 ### 2. Launch All Services
 
@@ -168,7 +165,7 @@ curl -X POST http://localhost:8002/translate \
 
 ### Telegram Bot Channel
 
-Configure `TELEGRAM_BOT_TOKEN` via `./setup-telegram.sh` (or in `.env`). When configured, `🤖 telegram-bot/bot.py` starts polling and supports:
+Configure `TELEGRAM_BOT_TOKEN` via `./setup-telegram.sh` (or in `.env`). When configured, `telegram-bot/bot.py` starts polling and supports:
 
 - **`/start`** — Welcome overview plus inline buttons (`Check Fees`, `My Schedule`, `Library Info`, `Admissions`).
 - **`/help`** — Supported commands and example English/Hindi queries.
@@ -187,17 +184,17 @@ Configure `TELEGRAM_BOT_TOKEN` via `./setup-telegram.sh` (or in `.env`). When co
 <details>
 <summary><b>1. NLP Engine Pipeline, Intent Classifier &amp; Context Manager</b></summary>
 
-- **Language Detection (`🧠 nlp-engine/services/language_detector.py`):** Evaluates incoming text through a 4-stage cascade: (1) Unicode script ranges for Devanagari (`hi`/`mr` disambiguated by common words), Bengali (`bn`), and Tamil (`ta`); (2) common-word pattern matching; (3) `langdetect` probabilities; and (4) optional FastText `lid.176.bin` if present locally.
-- **Intent Classification (`🧠 nlp-engine/services/intent_classifier.py`):** Recognizes 10 intents (`fee_inquiry`, `scholarship_info`, `timetable_query`, `academic_policy`, `facility_info`, `admission_help`, `general_info`, `greeting`, `complaint`, `unknown`) via multilingual regex patterns, keyword scoring, and question-word fallback, extracting entities such as currency amounts, semester numbers, dates, course codes (`CS101`), and scholarship categories.
-- **Real-Time AI Routing (`🧠 nlp-engine/services/ai_service.py`):** `RealTimeAIService` analyzes intent (OpenAI-compatible LLM JSON extraction with pattern fallback), fetches live or mock campus records (`fees`, `schedule`, `admission`, `grades`, `library`), and generates responses via NVIDIA-hosted `openai/gpt-oss-120b` (10s timeout) or Gemini `gemini-1.5-flash`, falling back to language-specific templates if external APIs are unavailable.
-- **Session Context (`🧠 nlp-engine/services/context_manager.py`):** Stores per-session history in Redis (`context:<session_id>`) with a 30-minute expiration and automatic fallback to an in-memory dictionary. When history exceeds `10` turns, older turns are summarized into `topics_discussed` and `intents_used`.
+- **Language Detection (`nlp-engine/services/language_detector.py`):** Evaluates incoming text through a 4-stage cascade: (1) Unicode script ranges for Devanagari (`hi`/`mr` disambiguated by common words), Bengali (`bn`), and Tamil (`ta`); (2) common-word pattern matching; (3) `langdetect` probabilities; and (4) optional FastText `lid.176.bin` if present locally.
+- **Intent Classification (`nlp-engine/services/intent_classifier.py`):** Recognizes 10 intents (`fee_inquiry`, `scholarship_info`, `timetable_query`, `academic_policy`, `facility_info`, `admission_help`, `general_info`, `greeting`, `complaint`, `unknown`) via multilingual regex patterns, keyword scoring, and question-word fallback, extracting entities such as currency amounts, semester numbers, dates, course codes (`CS101`), and scholarship categories.
+- **Real-Time AI Routing (`nlp-engine/services/ai_service.py`):** `RealTimeAIService` analyzes intent (OpenAI-compatible LLM JSON extraction with pattern fallback), fetches live or mock campus records (`fees`, `schedule`, `admission`, `grades`, `library`), and generates responses via NVIDIA-hosted `openai/gpt-oss-120b` (10s timeout) or Gemini `gemini-1.5-flash`, falling back to language-specific templates if external APIs are unavailable.
+- **Session Context (`nlp-engine/services/context_manager.py`):** Stores per-session history in Redis (`context:<session_id>`) with a 30-minute expiration and automatic fallback to an in-memory dictionary. When history exceeds `10` turns, older turns are summarized into `topics_discussed` and `intents_used`.
 
 </details>
 
 <details>
 <summary><b>2. HTTP Endpoints &amp; PostgreSQL Schema Reference</b></summary>
 
-**Express Backend API (`🔧 backend-api/server.js`, port `3007`):**
+**Express Backend API (`backend-api/server.js`, port `3007`):**
 
 | Method &amp; Path | Auth | Behavior |
 |---|---|---|
@@ -210,7 +207,7 @@ Configure `TELEGRAM_BOT_TOKEN` via `./setup-telegram.sh` (or in `.env`). When co
 | `POST /api/conversations` | Public | Upserts `conversation_sessions` and logs turns in `conversation_messages` |
 | `GET /api/analytics/daily-metrics` | JWT | Reads or computes `daily_metrics` for `?date=YYYY-MM-DD` |
 
-**FastAPI NLP Engine (`🧠 nlp-engine/main.py`, port `8001`):**
+**FastAPI NLP Engine (`nlp-engine/main.py`, port `8001`):**
 
 | Method &amp; Path | Behavior |
 |---|---|
@@ -222,7 +219,7 @@ Configure `TELEGRAM_BOT_TOKEN` via `./setup-telegram.sh` (or in `.env`). When co
 | `DELETE /context/{session_id}` | Clears session context from Redis or in-memory store |
 | `GET /metrics` | Request counts, rolling average latency (ms), supported languages, and intents |
 
-**NLLB Translation Service (`🌐 nllb-translator/main.py`, port `8002`):**
+**NLLB Translation Service (`nllb-translator/main.py`, port `8002`):**
 
 | Method &amp; Path | Behavior |
 |---|---|
@@ -230,7 +227,7 @@ Configure `TELEGRAM_BOT_TOKEN` via `./setup-telegram.sh` (or in `.env`). When co
 | `POST /translate` | Translates `{text, source_language, target_language}` via `facebook/nllb-200-distilled-600M` (beam=5) |
 | `GET /languages` | Returns ISO-to-FLORES-200 mapping dictionary |
 
-**PostgreSQL Schema (`🗄️ database/schema.sql`):** `users`, `faq_categories`, `faqs`, `conversations`, `conversation_sessions`, `conversation_messages`, and `daily_metrics`.
+**PostgreSQL Schema (`database/schema.sql`):** `users`, `faq_categories`, `faqs`, `conversations`, `conversation_sessions`, `conversation_messages`, and `daily_metrics`.
 
 </details>
 
@@ -239,11 +236,11 @@ Configure `TELEGRAM_BOT_TOKEN` via `./setup-telegram.sh` (or in `.env`). When co
 
 ```text
 CampusAI-Hub/
-├── ⚙️ Configuration Files/
+├── config/
 │   ├── .env.example                 # Template environment variables (DB, Redis, LLM, ERP, Telegram)
 │   ├── .gitignore
 │   └── docker-compose.yml           # 7-service orchestration (Postgres, Redis, NLP, NLLB, Backend, Frontend, Bot)
-├── 🌐 frontend/
+├── frontend/
 │   ├── Dockerfile                   # Multi-stage Node 18 React build -> Nginx 3008
 │   ├── index.html                   # Active KPRIET Campus Assistant web UI (10-language selector)
 │   ├── debug.html                   # Frontend diagnostics page
@@ -251,15 +248,15 @@ CampusAI-Hub/
 │   ├── package.json                 # React 18, TypeScript, Material UI v5, i18next, socket.io-client
 │   ├── public/kpriet-logo.png
 │   └── src/                         # React/TS components (App.tsx, ChatWidget.tsx, ChatContext.tsx, MessageBubble.tsx)
-├── 🌐 nllb-translator/
+├── nllb-translator/
 │   ├── Dockerfile                   # Python 3.11 FastAPI container (:8002)
 │   ├── main.py                      # Async NLLB-200-distilled-600M translation microservice
 │   └── requirements.txt             # FastAPI, PyTorch 2.1.0, Transformers 4.35.0, SentencePiece
-├── 🔧 backend-api/
+├── backend-api/
 │   ├── Dockerfile                   # Node 18 Alpine non-root API container (:3007)
 │   ├── package.json                 # Express, pg, redis, jsonwebtoken, bcryptjs, winston, helmet
 │   └── server.js                    # Auth, FAQ CRUD, /chat proxy, analytics aggregation
-├── 🧠 nlp-engine/
+├── nlp-engine/
 │   ├── Dockerfile                   # Lightweight Python 3.11 FastAPI container (:8001, 2 Uvicorn workers)
 │   ├── requirements.txt             # FastAPI, langdetect, openai, google-generativeai, redis, httpx
 │   ├── main.py                      # NLP FastAPI server, middleware metrics, /chat orchestration
@@ -276,11 +273,11 @@ CampusAI-Hub/
 │   │   ├── university_api.py        # University ERP REST client + mock campus records
 │   │   └── university_api_service.py
 │   └── utils/logger.py
-├── 🤖 telegram-bot/
+├── telegram-bot/
 │   ├── Dockerfile                   # Python 3.11 polling bot container
 │   ├── bot.py                       # /start, /help, /status, text chat & inline button handlers
 │   └── requirements.txt             # python-telegram-bot>=20.0, aiohttp, python-dotenv
-├── 🗄️ database/
+├── database/
 │   ├── schema.sql                   # PostgreSQL schema (6 core tables + UUID extension + GIN/B-tree indexes)
 │   └── sample_data.sql              # Seed categories & English/Hindi sample FAQs
 ├── KPRIET Logo Variations/          # Institution logo PNG assets

@@ -15,7 +15,7 @@ Your Campus AI is currently using **template-based responses** instead of real A
 ### **Step 2: Configure API Key**
 ```bash
 # Edit the .env file
-nano /home/niraj/Desktop/AI-Travel.1/campus-assistant/.env
+nano .env
 
 # Replace this line:
 GEMINI_API_KEY=AIzaSyDummy_Key_For_Demo_Replace_With_Real_Key
@@ -26,7 +26,7 @@ GEMINI_API_KEY=AIzaSyYourRealAPIKeyHere
 
 ### **Step 3: Restart AI Service**
 ```bash
-cd /home/niraj/Desktop/AI-Travel.1/campus-assistant
+cd .
 docker restart campus_nlp
 ```
 

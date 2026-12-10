@@ -11,7 +11,7 @@ Your Campus AI is now configured with:
 ### **📍 Configuration Location:**
 ```bash
 # Edit this file to add your university API details:
-/home/niraj/Desktop/AI-Travel.1/campus-assistant/.env
+.env
 
 # Current configuration:
 UNIVERSITY_API_BASE=https://your-university-api.edu/api/v1
@@ -22,7 +22,7 @@ UNIVERSITY_API_TIMEOUT=30
 ### **🏗️ Code Integration Location:**
 ```bash
 # Main university API service file:
-/home/niraj/Desktop/AI-Travel.1/campus-assistant/🧠 nlp-engine/services/university_api.py
+nlp-engine/services/university_api.py
 
 # This file handles all university database connections
 ```
@@ -95,7 +95,7 @@ GET /api/v1/library/facilities
 ### **Step 1: Configure University API**
 ```bash
 # Edit .env file
-nano /home/niraj/Desktop/AI-Travel.1/campus-assistant/.env
+nano .env
 
 # Add your university's API details:
 UNIVERSITY_API_BASE=https://your-university-api.edu/api/v1
@@ -106,7 +106,7 @@ UNIVERSITY_API_TIMEOUT=30
 ### **Step 2: Update API Service (Optional)**
 ```bash
 # If your university API has different endpoints, update:
-nano /home/niraj/Desktop/AI-Travel.1/campus-assistant/🧠 nlp-engine/services/university_api.py
+nano nlp-engine/services/university_api.py
 
 # Modify the endpoint URLs and data structures to match your university's API
 ```
@@ -114,9 +114,9 @@ nano /home/niraj/Desktop/AI-Travel.1/campus-assistant/🧠 nlp-engine/services/u
 ### **Step 3: Test Integration**
 ```bash
 # Rebuild and restart services
-cd /home/niraj/Desktop/AI-Travel.1/campus-assistant
-docker-compose -f "./⚙️ Configuration Files/docker-compose.yml" build nlp-engine
-docker-compose -f "./⚙️ Configuration Files/docker-compose.yml" up -d nlp-engine
+cd .
+docker-compose -f "./config/docker-compose.yml" build nlp-engine
+docker-compose -f "./config/docker-compose.yml" up -d nlp-engine
 
 # Test with real student queries
 ```

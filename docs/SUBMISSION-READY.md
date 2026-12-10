@@ -10,7 +10,7 @@
 
 ### 1. Start the System
 ```bash
-cd /home/niraj/Desktop/campus-assistant
+cd .
 ./START-DEMO.sh
 ```
 

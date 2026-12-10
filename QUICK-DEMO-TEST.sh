@@ -157,7 +157,7 @@ else
     echo "1. Check if all Docker containers are running:"
     echo "   docker ps"
     echo "2. Check service logs:"
-    echo "   docker-compose -f './⚙️ Configuration Files/docker-compose.yml' logs"
+    echo "   docker-compose -f './config/docker-compose.yml' logs"
     echo "3. Restart services if needed:"
     echo "   ./START-DEMO.sh"
     

@@ -23,11 +23,11 @@ fi
 case "${1:-menu}" in
     "start")
         echo "🚀 Starting all services..."
-        docker-compose -f "./⚙️ Configuration Files/docker-compose.yml" down 2>/dev/null || true
+        docker-compose -f "./config/docker-compose.yml" down 2>/dev/null || true
         docker rm -f campus_postgres campus_redis campus_nlp campus_backend campus_frontend campus_telegram_bot 2>/dev/null || true
         
         echo "🚀 Starting all services together..."
-        docker-compose -f "./⚙️ Configuration Files/docker-compose.yml" up -d
+        docker-compose -f "./config/docker-compose.yml" up -d
         
         echo "⏳ Services starting up..."
         sleep 15
@@ -78,7 +78,7 @@ case "${1:-menu}" in
         
     "stop")
         echo "⏹️ Stopping all services..."
-        docker-compose -f "./⚙️ Configuration Files/docker-compose.yml" down
+        docker-compose -f "./config/docker-compose.yml" down
         echo -e "${GREEN}✅ All services stopped!${NC}"
         ;;
         
@@ -138,7 +138,7 @@ case "${1:-menu}" in
         ;;
         
     "logs")
-        docker-compose -f "./⚙️ Configuration Files/docker-compose.yml" logs --tail=20
+        docker-compose -f "./config/docker-compose.yml" logs --tail=20
         ;;
         
     "telegram")

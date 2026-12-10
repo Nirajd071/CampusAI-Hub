@@ -14,7 +14,7 @@ fi
 
 # Start all services
 echo "🚀 Starting all services..."
-docker-compose -f "./⚙️ Configuration Files/docker-compose.yml" up -d
+docker-compose -f "./config/docker-compose.yml" up -d
 
 # Wait for services to be ready
 echo "⏳ Waiting for services to start..."
