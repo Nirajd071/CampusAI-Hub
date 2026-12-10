@@ -1,8 +1,8 @@
 <div align="center">
 
-# Campus Assistant — Multilingual Student AI Platform
+# CampusAI-Hub — Multilingual Campus Assistant
 
-**Dockerized multi-service campus assistant delivering real-time academic, fee, library, scholarship, and admission support across Web Chat and Telegram.**
+**Dockerized multi-service campus AI platform delivering real-time academic, fee, library, scholarship, and admission support across Web Chat and Telegram.**
 
 <p>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11" /></a>
@@ -72,9 +72,15 @@ flowchart LR
 <a id="quick-start"></a>
 ## Quick Start
 
-### 1. Configure Environment
+### 1. Clone &amp; Configure Environment
 
-Copy the example environment file from `⚙️ Configuration Files/.env.example` into `.env` at the repository root and set your tokens (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `TELEGRAM_BOT_TOKEN`, and optional `UNIVERSITY_API_BASE` / `UNIVERSITY_API_KEY`).
+```bash
+git clone https://github.com/Nirajd071/CampusAI-Hub.git
+cd CampusAI-Hub
+cp "⚙️ Configuration Files/.env.example" .env
+```
+
+Set your tokens in `.env` (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `TELEGRAM_BOT_TOKEN`, and optional `UNIVERSITY_API_BASE` / `UNIVERSITY_API_KEY`).
 
 > [!NOTE]
 > `⚙️ Configuration Files/docker-compose.yml` mounts `./database/schema.sql` and `./database/sample_data.sql` relative to the Compose file directory, while the SQL files currently reside at `🗄️ database/` in the repository root. Ensure Docker can resolve those init scripts (or seed `appdb` from `🗄️ database/schema.sql` and `🗄️ database/sample_data.sql`) when initializing a fresh PostgreSQL volume.
@@ -232,7 +238,7 @@ Configure `TELEGRAM_BOT_TOKEN` via `./setup-telegram.sh` (or in `.env`). When co
 <summary><b>3. Repository Structure</b></summary>
 
 ```text
-campus-assistant/
+CampusAI-Hub/
 ├── ⚙️ Configuration Files/
 │   ├── .env.example                 # Template environment variables (DB, Redis, LLM, ERP, Telegram)
 │   ├── .gitignore
