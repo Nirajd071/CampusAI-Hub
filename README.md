@@ -5,6 +5,7 @@
 **Dockerized multi-service campus AI platform delivering real-time academic, fee, library, scholarship, and admission support across Web Chat and Telegram.**
 
 <p>
+  <a href="https://nirajd071.github.io/projects/campusai-hub/"><img src="https://img.shields.io/badge/Portfolio-Case%20Study-10B981?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio Case Study" /></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11" /></a>
   <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-NLP%20%26%20NLLB-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" /></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js%2018-Express%20API-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js 18" /></a>
